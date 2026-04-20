@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谢舒洁 - 产品经理 / UX用户体验设计师</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            gray: '#86868b',
+                            dark: '#1d1d1f',
+                            light: '#f5f5f7',
+                            blue: '#0071e3',
+                            card: '#fbfbfd',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-delay-1 { transition-delay: 0.1s; }
+        .fade-in-delay-2 { transition-delay: 0.2s; }
+        .fade-in-delay-3 { transition-delay: 0.3s; }
+        .fade-in-delay-4 { transition-delay: 0.4s; }
+
+        .project-illustration {
+            position: relative;
+            overflow: hidden;
+        }
+        .project-illustration::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        .project-illustration::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        .project-illustration-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            flex-direction: column;
+        }
+        .project-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.85;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #1d1d1f 0%, #515154 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-line {
+            position: relative;
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #e5e5ea;
+        }
+        .timeline-line:last-child::before {
+            display: none;
+        }
+
+        .nav-blur {
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            background-color: rgba(251, 251, 253, 0.8);
+        }
+
+        .project-img {
+            transition: transform 0.6s ease;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f7; }
+        ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #86868b; }
+    </style>
+</head>
+<body class="bg-white text-apple-dark font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-transparent transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-12">
+                <a href="#hero" class="text-sm font-semibold tracking-tight text-apple-dark">XSJ</a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-xs text-apple-gray hover:text-apple-dark transition-colors">关于</a>
+                    <a href="#experience" class="text-xs text-apple-gray hover:text-apple-dark transition-colors">经历</a>
+                    <a href="#projects" class="text-xs text-apple-gray hover:text-apple-dark transition-colors">作品</a>
+                    <a href="#certifications" class="text-xs text-apple-gray hover:text-apple-dark transition-colors">资质</a>
+                    <a href="#contact" class="text-xs text-apple-gray hover:text-apple-dark transition-colors">联系</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-apple-dark">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-gray-100">
+            <div class="px-6 py-4 space-y-3 bg-white/90">
+                <a href="#about" class="block text-sm text-apple-gray hover:text-apple-dark transition-colors">关于</a>
+                <a href="#experience" class="block text-sm text-apple-gray hover:text-apple-dark transition-colors">经历</a>
+                <a href="#projects" class="block text-sm text-apple-gray hover:text-apple-dark transition-colors">作品</a>
+                <a href="#certifications" class="block text-sm text-apple-gray hover:text-apple-dark transition-colors">资质</a>
+                <a href="#contact" class="block text-sm text-apple-gray hover:text-apple-dark transition-colors">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle at 1px 1px, #1d1d1f 1px, transparent 0); background-size: 40px 40px;"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <!-- Left Column -->
+                <div>
+                    <div class="fade-in">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 border border-gray-200/50 mb-8">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            <span class="text-xs font-medium text-apple-gray">开放合作中</span>
+                        </div>
+                    </div>
+                    <h1 class="fade-in fade-in-delay-1 text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-gradient leading-tight mb-6">
+                        谢舒洁
+                    </h1>
+                    <p class="fade-in fade-in-delay-2 text-xl md:text-2xl text-apple-gray font-light mb-4">
+                        产品经理 <span class="mx-2 text-gray-300">/</span> UX用户体验设计师
+                    </p>
+                    <p class="fade-in fade-in-delay-3 text-base text-apple-gray/70 max-w-lg mb-10 leading-relaxed">
+                        8年+ 产品与设计经验，深耕 AI 语音智能、法律科技与物业数字化领域，致力于用设计思维驱动产品创新与商业增长
+                    </p>
+                    <div class="fade-in fade-in-delay-4 flex items-center gap-4">
+                        <a href="#experience" class="inline-flex items-center gap-2 px-6 py-3 bg-apple-dark text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors">
+                            了解更多 <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-white/60 text-apple-dark text-sm font-medium rounded-full border border-gray-200/80 hover:bg-white transition-colors">
+                            联系我
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column - Profile Image -->
+                <div class="fade-in fade-in-delay-2 hidden md:flex items-center justify-center">
+                    <div class="relative w-80 h-96">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl transform rotate-3 opacity-60"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-100 to-blue-100 rounded-3xl transform -rotate-3 opacity-60"></div>
+                        <img src="images/谢舒洁照片.jpg" alt="谢舒洁" class="relative w-full h-full object-cover rounded-3xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-apple-gray/30 text-sm"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="fade-in text-center mb-16">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">关于我</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-gradient">创造有温度的产品</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="fade-in fade-in-delay-1 text-center p-8 rounded-3xl bg-apple-light card-hover">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-blue-50 flex items-center justify-center">
+                        <i class="fa-solid fa-lightbulb text-apple-blue text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">产品思维</h3>
+                    <p class="text-sm text-apple-gray leading-relaxed">从0到1推动产品落地，擅长需求洞察、产品规划与全生命周期管理</p>
+                </div>
+                <div class="fade-in fade-in-delay-2 text-center p-8 rounded-3xl bg-apple-light card-hover">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-purple-50 flex items-center justify-center">
+                        <i class="fa-solid fa-palette text-purple-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">设计驱动</h3>
+                    <p class="text-sm text-apple-gray leading-relaxed">视觉传达专业出身，将美学与用户体验深度融合，打造高保真原型</p>
+                </div>
+                <div class="fade-in fade-in-delay-3 text-center p-8 rounded-3xl bg-apple-light card-hover">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-green-50 flex items-center justify-center">
+                        <i class="fa-solid fa-microchip text-green-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">AI 赋能</h3>
+                    <p class="text-sm text-apple-gray leading-relaxed">深耕AI语音智能与法律科技，用技术驱动产品创新与行业变革</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="fade-in mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center p-6">
+                    <div class="text-3xl md:text-4xl font-semibold text-apple-dark">8+</div>
+                    <div class="text-sm text-apple-gray mt-1">年产品经验</div>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-3xl md:text-4xl font-semibold text-apple-dark">3</div>
+                    <div class="text-sm text-apple-gray mt-1">行业领域</div>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-3xl md:text-4xl font-semibold text-apple-dark">5</div>
+                    <div class="text-sm text-apple-gray mt-1">专业认证</div>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-3xl md:text-4xl font-semibold text-apple-dark">1st</div>
+                    <div class="text-sm text-apple-gray mt-1">省级一等奖</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 md:py-32 bg-apple-light">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="fade-in text-center mb-16">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">工作经历</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-gradient">深耕行业，持续进化</h2>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-0">
+                <!-- Experience 1 -->
+                <div class="fade-in timeline-line pb-12">
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-4 h-4 rounded-full bg-apple-blue ring-4 ring-blue-50 mt-1.5"></div>
+                        </div>
+                        <div class="flex-1 bg-white rounded-2xl p-6 md:p-8 card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold">产品经理</h3>
+                                    <p class="text-sm text-apple-blue font-medium">上海容大数字技术有限公司</p>
+                                </div>
+                                <span class="text-xs text-apple-gray mt-2 md:mt-0 inline-flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar"></i> 2022.11 - 至今
+                                </span>
+                            </div>
+                            <p class="text-sm text-apple-gray leading-relaxed">
+                                负责核心产品「坐席辅助系统」及「智能工牌语音质检」项目，成功推动从产品概念到实现的全过程，辅助公司进行推广和项目落地。
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-3 py-1 text-xs rounded-full bg-blue-50 text-apple-blue font-medium">AI语音智能</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-blue-50 text-apple-blue font-medium">语音质检</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-blue-50 text-apple-blue font-medium">0-1产品</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="fade-in timeline-line pb-12">
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-4 h-4 rounded-full bg-purple-500 ring-4 ring-purple-50 mt-1.5"></div>
+                        </div>
+                        <div class="flex-1 bg-white rounded-2xl p-6 md:p-8 card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold">产品经理 / UX用户体验设计师</h3>
+                                    <p class="text-sm text-purple-500 font-medium">上海建纬律师事务所 · 得理科技</p>
+                                </div>
+                                <span class="text-xs text-apple-gray mt-2 md:mt-0 inline-flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar"></i> 2020.05 - 2022.09
+                                </span>
+                            </div>
+                            <p class="text-sm text-apple-gray leading-relaxed">
+                                负责得理旗下产品「品牌官网、得理律助及得理法搜」和政府项目「法律机器人、知识产权平台」的需求调研和产品设计规划工作，设计和制作产品高保真原型和产品介绍PPT，调研法律相关产品动态和功能分析。
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-3 py-1 text-xs rounded-full bg-purple-50 text-purple-500 font-medium">法律科技</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-purple-50 text-purple-500 font-medium">高保真原型</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-purple-50 text-purple-500 font-medium">政府项目</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="fade-in timeline-line">
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-4 h-4 rounded-full bg-green-500 ring-4 ring-green-50 mt-1.5"></div>
+                        </div>
+                        <div class="flex-1 bg-white rounded-2xl p-6 md:p-8 card-hover">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h3 class="text-lg font-semibold">管培生 / UX用户体验设计师</h3>
+                                    <p class="text-sm text-green-500 font-medium">中海物业集团 · 优你互联</p>
+                                </div>
+                                <span class="text-xs text-apple-gray mt-2 md:mt-0 inline-flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar"></i> 2017.05 - 2020.03
+                                </span>
+                            </div>
+                            <p class="text-sm text-apple-gray leading-relaxed">
+                                从客服轮岗至负责公司客户端「优你家」和官网的维护与迭代设计工作，进行品牌宣贯和设计制作，对分公司和集团培训学院进行课程讲解、产品宣传工作。
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-3 py-1 text-xs rounded-full bg-green-50 text-green-500 font-medium">物业数字化</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-green-50 text-green-500 font-medium">品牌设计</span>
+                                <span class="px-3 py-1 text-xs rounded-full bg-green-50 text-green-500 font-medium">管培生</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="fade-in text-center mb-16">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">教育背景</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-gradient">学术与荣誉</h2>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <div class="fade-in bg-apple-light rounded-3xl p-8 md:p-10">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                            <i class="fa-solid fa-graduation-cap text-apple-blue text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold">山西农业大学</h3>
+                            <p class="text-sm text-apple-blue font-medium">视觉传达与设计 · 本科</p>
+                            <p class="text-xs text-apple-gray mt-1">2013.09 - 2017.07</p>
+                            <div class="mt-5 space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-trophy text-amber-400 text-sm"></i>
+                                    <span class="text-sm text-apple-gray">山西省毕业季优秀美术作品展一等奖（作品于山西省美术馆展览）</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-award text-amber-400 text-sm"></i>
+                                    <span class="text-sm text-apple-gray">2014-2017 连续4年获学校一等奖学金、国家励志奖学金</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                    <span class="text-sm text-apple-gray">本科优秀毕业生代表</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 md:py-32 bg-apple-light">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="fade-in text-center mb-16">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">精选作品</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-gradient">项目展示</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-blue-400 via-blue-300 to-blue-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-microphone-alt"></i></div>
+                            <span class="text-sm font-semibold opacity-90">AI语音助手</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-blue-50 text-apple-blue font-medium">AI语音智能</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-apple-gray font-medium">产品经理</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">坐席辅助系统</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">基于AI语音识别与NLP技术，为客服坐席提供实时话术推荐、情绪识别与业务辅助，提升服务效率与客户满意度。</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-cyan-400 via-cyan-300 to-blue-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-volume-up"></i></div>
+                            <span class="text-sm font-semibold opacity-90">语音质检</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-blue-50 text-apple-blue font-medium">AI语音智能</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-apple-gray font-medium">产品经理</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">智能工牌语音质检</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">通过智能工牌硬件采集线下服务语音数据，实现自动语音质检、合规监控与服务质量评估，推动线下服务数字化转型。</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-purple-400 via-purple-300 to-purple-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-gavel"></i></div>
+                            <span class="text-sm font-semibold opacity-90">法律科技</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-purple-50 text-purple-500 font-medium">法律科技</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-apple-gray font-medium">产品/设计</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">得理律助 & 得理法搜</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">面向律师群体的智能法律工具，提供法律检索、案例分析和智能辅助功能，提升法律从业者工作效率与决策质量。</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-fuchsia-400 via-purple-300 to-purple-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-lightbulb"></i></div>
+                            <span class="text-sm font-semibold opacity-90">知识产权</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-purple-50 text-purple-500 font-medium">法律科技</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-orange-50 text-orange-500 font-medium">政府项目</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">法律机器人 & 知识产权平台</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">政府合作项目，法律机器人提供智能法律咨询服务，知识产权平台实现知识产权全流程数字化管理与保护。</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-emerald-400 via-green-300 to-green-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <span class="text-sm font-semibold opacity-90">物业应用</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-green-50 text-green-500 font-medium">物业数字化</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-apple-gray font-medium">UX设计</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">优你家 App</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">中海物业集团旗下社区服务客户端，提供物业缴费、报修、社区活动等一站式服务，负责UI迭代设计与品牌宣贯。</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="fade-in project-card group bg-white rounded-3xl overflow-hidden card-hover">
+                    <div class="aspect-[16/10] overflow-hidden bg-gradient-to-br from-rose-400 via-pink-300 to-pink-200 project-illustration">
+                        <div class="project-illustration-content text-white">
+                            <div class="project-icon"><i class="fas fa-paint-brush"></i></div>
+                            <span class="text-sm font-semibold opacity-90">品牌设计</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-pink-50 text-pink-500 font-medium">品牌设计</span>
+                            <span class="px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-apple-gray font-medium">UX设计</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">品牌官网设计</h3>
+                        <p class="text-sm text-apple-gray leading-relaxed">为得理科技及中海物业集团设计品牌官网，从视觉风格定义到页面交互实现，打造专业且富有品牌辨识度的线上形象。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="fade-in text-center mb-16">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">专业资质</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-gradient">持续精进</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 max-w-4xl mx-auto">
+                <div class="fade-in fade-in-delay-1 bg-apple-light rounded-2xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-certificate text-apple-blue text-lg"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold">PMP</h4>
+                    <p class="text-xs text-apple-gray mt-1">项目管理专业人士</p>
+                </div>
+                <div class="fade-in fade-in-delay-2 bg-apple-light rounded-2xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-certificate text-purple-500 text-lg"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold">NPDP</h4>
+                    <p class="text-xs text-apple-gray mt-1">产品经理国际认证</p>
+                </div>
+                <div class="fade-in fade-in-delay-3 bg-apple-light rounded-2xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-certificate text-green-500 text-lg"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold">CSPM-2</h4>
+                    <p class="text-xs text-apple-gray mt-1">中级项目管理评估</p>
+                </div>
+                <div class="fade-in fade-in-delay-4 bg-apple-light rounded-2xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-chart-line text-orange-500 text-lg"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold">证券从业</h4>
+                    <p class="text-xs text-apple-gray mt-1">证券从业资格</p>
+                </div>
+                <div class="fade-in fade-in-delay-1 bg-apple-light rounded-2xl p-6 text-center card-hover">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-brain text-rose-500 text-lg"></i>
+                    </div>
+                    <h4 class="text-sm font-semibold">AI训练师高级</h4>
+                    <p class="text-xs text-apple-gray mt-1">人工智能训练师</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 bg-apple-dark text-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <p class="text-sm font-medium text-apple-blue tracking-wide uppercase mb-3">联系我</p>
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-4">期待与你合作</h2>
+                <p class="text-base text-gray-400 max-w-md mx-auto mb-12 leading-relaxed">
+                    无论是产品咨询、设计合作还是行业交流，都欢迎随时联系我
+                </p>
+            </div>
+
+            <div class="fade-in flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#" class="inline-flex items-center gap-3 px-8 py-4 bg-apple-blue text-white text-sm font-medium rounded-full hover:bg-blue-600 transition-colors">
+                    <i class="fa-brands fa-weixin text-lg"></i> 微信联系
+                </a>
+                <a href="mailto:xie_shujie@example.com" class="inline-flex items-center gap-3 px-8 py-4 bg-white/10 text-white text-sm font-medium rounded-full border border-white/20 hover:bg-white/20 transition-colors">
+                    <i class="fa-regular fa-envelope text-lg"></i> 发送邮件
+                </a>
+            </div>
+
+            <div class="fade-in flex items-center justify-center gap-8">
+                <a href="#" class="group flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                        <i class="fa-brands fa-weixin text-lg"></i>
+                    </div>
+                    <span class="text-xs text-gray-500">xie_shujie_888</span>
+                </a>
+                <a href="#" class="group flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </div>
+                    <span class="text-xs text-gray-500">LinkedIn</span>
+                </a>
+                <a href="#" class="group flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                        <i class="fa-solid fa-blog text-lg"></i>
+                    </div>
+                    <span class="text-xs text-gray-500">Blog</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-apple-dark border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
+            <p class="text-xs text-gray-600">&copy; 2026 谢舒洁. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('border-gray-200/50');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('border-gray-200/50');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+    </script>
+</body>
+</html>
